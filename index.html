@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>旅行消费分析器</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <header>
+        <p class="eyebrow">TRAVEL SPENDING</p>
+        <h1>个人旅行消费分析器</h1>
+        <p class="subtitle">记录每一笔旅途开销，轻松看清钱花在了哪里。</p>
+      </header>
+
+      <section class="summary-card" aria-label="消费总览">
+        <span>总消费</span>
+        <strong id="totalAmount">¥0.00</strong>
+        <small id="totalHint">还没有消费记录</small>
+      </section>
+
+      <section class="card budget-card" aria-label="旅行预算">
+        <div class="section-heading"><h2>旅行预算</h2><span>设置后会自动保存</span></div>
+        <div class="budget-settings">
+          <label>总预算<input id="budget" type="number" min="0" step="0.01" placeholder="例如：5000" /></label>
+          <label>统计货币<select id="reportCurrency"><option value="CNY">人民币（¥）</option><option value="USD">美元（$）</option><option value="EUR">欧元（€）</option><option value="JPY">日元（¥）</option><option value="GBP">英镑（£）</option></select></label>
+          <label>计划旅行天数<input id="tripDays" type="number" min="1" step="1" value="7" /></label>
+          <p class="budget-note">预测总消费按从第一笔记录到今天的日均消费推算。</p>
+        </div>
+        <div id="budgetEmpty" class="budget-empty">输入总预算，随时掌握旅行花费。</div>
+        <div id="budgetStats" class="budget-stats" hidden>
+          <div><span>已花</span><strong id="spentAmount">¥0.00</strong></div>
+          <div><span>剩余预算</span><strong id="remainingAmount">¥0.00</strong></div>
+          <div><span>预算使用</span><strong id="budgetPercent">0%</strong></div>
+          <div><span>预计最终消费</span><strong id="forecastAmount">¥0.00</strong></div>
+        </div>
+        <div id="budgetBar" class="budget-bar" hidden><div id="budgetBarFill"></div></div>
+      </section>
+
+      <section class="card entry-card">
+        <div class="section-heading"><h2>添加一笔消费</h2><span>数据仅保存在此浏览器</span></div>
+        <form id="expenseForm">
+          <label>日期<input id="date" name="date" type="date" required /></label>
+          <label>消费类别
+            <select id="category" name="category" required>
+              <option value="酒店">酒店</option><option value="交通">交通</option><option value="餐饮">餐饮</option>
+              <option value="咖啡">咖啡</option><option value="购物">购物</option><option value="其他">其他</option>
+            </select>
+          </label>
+          <label class="wide">项目<input id="item" name="item" type="text" maxlength="80" placeholder="例如：机场到酒店的出租车" required /></label>
+          <label>金额<input id="amount" name="amount" type="number" min="0" step="0.01" placeholder="0.00" required /></label>
+          <label>货币
+            <select id="currency" name="currency" required><option value="CNY">人民币（¥）</option><option value="USD">美元（$）</option><option value="EUR">欧元（€）</option><option value="JPY">日元（¥）</option><option value="GBP">英镑（£）</option></select>
+          </label>
+          <div class="form-actions"><button id="submitExpense" type="submit">添加消费</button><button id="cancelEdit" class="secondary-button" type="button" hidden>取消修改</button></div>
+        </form>
+      </section>
+
+      <section class="two-columns">
+        <section class="card"><div class="section-heading"><h2>分类统计</h2><span id="summaryCurrency">人民币</span></div><div id="categorySummary" class="category-summary"></div></section>
+        <section class="card records-card"><div class="section-heading"><h2>消费明细</h2><button id="clearAll" class="text-button" type="button">清空全部</button></div><div id="emptyState" class="empty-state">添加第一笔消费，开始你的旅行账本吧。</div><div class="table-wrap"><table><thead><tr><th>日期</th><th>类别</th><th>项目</th><th>金额</th><th></th></tr></thead><tbody id="expenseList"></tbody></table></div></section>
+      </section>
+    </main>
+    <template id="categoryTemplate"><div class="category-row"><div><span class="category-name"></span><span class="category-value"></span></div><div class="bar-track"><div class="bar-fill"></div></div></div></template>
+    <script src="app.js"></script>
+  </body>
+</html>
